@@ -49,7 +49,8 @@
 .mdocs .ar{margin-left:auto;color:var(--amber)}
 .mdocs .mrow{display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px solid rgba(0,20,137,.08);font-size:.92rem;color:var(--ink)}
 .mdocs .mrow a{display:inline;padding:0;border:0;margin-left:.9rem;color:var(--amber);font-size:.85rem;white-space:nowrap}
-.mdocs .mrow .alt{margin-left:auto;display:flex;flex-wrap:wrap;justify-content:flex-end}
+.mdocs .mrow .alt{margin-left:auto;display:grid;grid-template-columns:auto auto;gap:.15rem 0;justify-items:end}
+@media (max-width:640px){.mdocs .mrow{flex-wrap:wrap}.mdocs .mrow .alt{flex-basis:100%;margin-left:0;padding-left:2.9rem;justify-items:start;gap:.3rem 0}.mdocs .mrow .alt a{margin-left:0;margin-right:1rem}}
 #renew{display:flex;flex-direction:column}#renew .mem{margin-top:auto;align-self:flex-start}
 .mhr details{margin-top:.2rem}
 .mhr summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:.55rem .75rem;background:var(--tint);border:1px solid rgba(0,20,137,.15);border-radius:.4rem;color:var(--royal);font-weight:600;font-size:.88rem}
@@ -119,7 +120,7 @@
       <a href="docs/trc-safety-familiarization-course.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span>Safety &amp; Familiarization Course</span><span class="ar">&rarr;</span></a>
       <a href="docs/trc-range-regulations.pdf" target="_blank" rel="noopener"><span class="pdf">PDF</span><span>TRC Range Regulations</span><span class="ar">&rarr;</span></a>
       <a href="safety-rules.html"><span class="pdf" style="background:var(--tint);color:var(--royal)">WEB</span><span>Safety rules summary</span><span class="ar">&rarr;</span></a>
-      <div class="mrow"><span class="pdf">PDF</span><span>ISSF match commands</span><span class="alt"><a href="docs/trc-issf-rimfire-match-commands.pdf" target="_blank" rel="noopener">Rimfire &rarr;</a><a href="docs/trc-issf-centrefire-match-commands.pdf" target="_blank" rel="noopener">Centrefire &rarr;</a></span></div>
+      <div class="mrow"><span class="pdf">PDF</span><span>Range Officer sheets</span><span class="alt"><a href="docs/trc-issf-rimfire-match-commands.pdf" target="_blank" rel="noopener">ISSF Rimfire &rarr;</a><a href="docs/trc-issf-centrefire-match-commands.pdf" target="_blank" rel="noopener">ISSF Centrefire &rarr;</a><a href="docs/trc-nra-national-match-commands.pdf" target="_blank" rel="noopener">NRA &rarr;</a><a href="docs/trc-alibis.pdf" target="_blank" rel="noopener">Alibis &rarr;</a></span></div>
     </div>
   </div>
 </div></div></section>
