@@ -54,6 +54,10 @@
 .mdocs .rochipset a.rochip::after{content:"\2192";color:var(--amber)}
 .mdocs .rochipset a.rochip:hover{background:var(--royal);color:#fff;border-color:var(--royal)}
 .mdocs a:focus:not(:focus-visible){outline:none}
+#renew .rbadge{display:block;width:100%;max-width:26rem;height:auto;margin:0 0 .9rem;border-radius:10px;box-shadow:0 4px 14px rgba(0,20,137,.10)}
+.rsteps{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.7rem}.rsteps li{display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;color:#334155;line-height:1.45}
+.rsteps span{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--royal);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:.75rem}
+.rsteps b{color:var(--ink)}
 #renew{display:flex;flex-direction:column}#renew .mem{margin-top:auto;align-self:flex-start}
 .mhr details{margin-top:.2rem}
 .mhr summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:.55rem .75rem;background:var(--tint);border:1px solid rgba(0,20,137,.15);border-radius:.4rem;color:var(--royal);font-weight:600;font-size:.88rem}
@@ -114,8 +118,8 @@
     <p class="mfoot" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap"><a href="#calendar" class="mlink">Full calendar &rarr;</a><a href="#calendar" onclick="openCalendarSubscribe();return false;" class="mlink">Add to my calendar &rarr;</a></p>
   </div>
   </div>
-  <div class="mcard gold" id="renew"><div class="mk">Renew your dues</div>
-    <p class="b">Send annual dues by Interac e-Transfer to the Club Treasurer, or pay by cash or cheque at the Annual Turkey Shoot. Include your full name in the memo.</p>
+  <div class="mcard gold" id="renew"><svg class="rbadge" viewBox="0 0 420 76" role="img" aria-label="Membership renewal"><defs><clipPath id="rbc"><rect x="1" y="1" width="418" height="74" rx="10"/></clipPath></defs><g clip-path="url(#rbc)"><rect width="420" height="76" fill="#fff"/><path d="M196 0H420V76H176Z" fill="#001489"/></g><rect x="1" y="1" width="418" height="74" rx="10" fill="none" stroke="#001489" stroke-width="2"/><text x="16" y="52" textLength="160" lengthAdjust="spacingAndGlyphs" font-family="Oswald,'DejaVu Sans Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="38" fill="#001489">MEMBERSHIP</text><text x="200" y="52" textLength="128" lengthAdjust="spacingAndGlyphs" font-family="Oswald,'DejaVu Sans Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="38" fill="#EAB308">RENEWAL</text><circle cx="378" cy="38" r="33" fill="#fff"/><image href="trc-crest.svg" x="347" y="7" width="62" height="62"/></svg>
+    <ol class="rsteps"><li><span>1</span><div><b>Send an Interac e&#8209;Transfer</b> to the Club Treasurer:</div></li><li><span>2</span><div><b>Put your full name</b> in the memo.</div></li><li><span>3</span><div><b>Or pay in person</b> by cash or cheque at the Annual Turkey Shoot.</div></li></ol>
     <span class="mem">dues@torontorevolverclub.com</span>
   </div>
   <div class="mcard"><div class="mk">Club documents</div>
