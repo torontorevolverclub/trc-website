@@ -58,6 +58,7 @@
 .rsteps{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.7rem}.rsteps li{display:flex;gap:.7rem;align-items:flex-start;font-size:.9rem;color:#334155;line-height:1.45}
 .rsteps span{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--royal);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:.75rem}
 .rsteps b{color:var(--ink)}
+.mem{display:inline-flex;align-items:stretch;padding:0;position:relative}.memt{padding:.4rem .7rem;border-radius:.35rem 0 0 .35rem;user-select:all;-webkit-user-select:all}.memcp{display:inline-flex;align-items:center;gap:.35rem;border:0;border-left:1px solid rgba(0,20,137,.2);background:var(--tint,#F0F4FF);color:var(--royal);padding:0 .65rem;cursor:pointer;border-radius:0 .35rem .35rem 0;position:relative}.memcp:hover{background:#001489;color:#fff}.memcp:focus:not(:focus-visible){outline:none}.memcp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.memcp .i2{display:none}.memcp.ok{background:#15803D;color:#fff}.memcp.ok .i1{display:none}.memcp.ok .i2{display:block}.memok:empty{display:none}.memok{position:absolute;bottom:calc(100% + 6px);right:0;background:#0F172A;color:#fff;font:700 .72rem/1 var(--mono);padding:.35rem .5rem;border-radius:.3rem;white-space:nowrap;pointer-events:none}
 #renew{display:flex;flex-direction:column}#renew .mem{margin-top:auto;align-self:flex-start}
 .mhr details{margin-top:.2rem}
 .mhr summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:.55rem .75rem;background:var(--tint);border:1px solid rgba(0,20,137,.15);border-radius:.4rem;color:var(--royal);font-weight:600;font-size:.88rem}
@@ -120,7 +121,7 @@
   </div>
   <div class="mcard gold" id="renew"><svg class="rbadge" viewBox="0 0 420 76" role="img" aria-label="Membership renewal"><defs><clipPath id="rbc"><rect x="1" y="1" width="418" height="74" rx="10"/></clipPath></defs><g clip-path="url(#rbc)"><rect width="420" height="76" fill="#fff"/><path d="M196 0H420V76H176Z" fill="#001489"/></g><rect x="1" y="1" width="418" height="74" rx="10" fill="none" stroke="#001489" stroke-width="2"/><text x="16" y="52" textLength="160" lengthAdjust="spacingAndGlyphs" font-family="Oswald,'DejaVu Sans Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="38" fill="#001489">MEMBERSHIP</text><text x="200" y="52" textLength="128" lengthAdjust="spacingAndGlyphs" font-family="Oswald,'DejaVu Sans Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="38" fill="#EAB308">RENEWAL</text><circle cx="378" cy="38" r="33" fill="#fff"/><image href="trc-crest.svg" x="347" y="7" width="62" height="62"/></svg>
     <ol class="rsteps"><li><span>1</span><div><b>Send an Interac e&#8209;Transfer</b> to the Club Treasurer:</div></li><li><span>2</span><div><b>Put your full name</b> in the memo.</div></li><li><span>3</span><div><b>Or pay in person</b> by cash or cheque at the Annual Turkey Shoot.</div></li></ol>
-    <span class="mem">dues@torontorevolverclub.com</span>
+    <span class="mem"><span class="memt">dues@torontorevolverclub.com</span><button type="button" class="memcp" aria-label="Copy email address" title="Copy email address" onclick="copyDues(this)"><svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="memok" aria-live="polite"></span></button></span>
   </div>
   <div class="mcard"><div class="mk">Club documents</div>
     <div class="mdocs">
@@ -138,6 +139,7 @@
   <nav><a href="safety.html">Safety</a><a href="competition.html">Competition</a><a href="gallery.html">Gallery</a><a href="#calendar" onclick="openCalendar();return false;">Calendar</a><a href="#contact" onclick="openModal('contactModal');return false;">Contact</a></nav>
   <div class="ft2"><span>© 2026 Toronto Revolver Club</span><span><a href="membership.html">Join the Club</a> · <a href="members.html">Members’ Area</a></span></div>
 </div></footer>
+<script>function copyDues(b){var t="dues@torontorevolverclub.com";function done(){b.classList.add("ok");b.querySelector(".memok").textContent="Copied";clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove("ok");b.querySelector(".memok").textContent=""},2000)}function fb(){var r=document.createRange();r.selectNodeContents(b.previousElementSibling);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand("copy")}catch(e){}done()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb)}else{fb()}}</script>
 <script src="site.js?v=20261128a"></script>
 <script>
 (function(){
