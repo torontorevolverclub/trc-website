@@ -1,5 +1,5 @@
 <?php
-// TRC website applicant questionnaire: emails the answers to the President (copy to the
+// TRC website applicant questionnaire: emails the answers to the Mentor (copy to the
 // Membership Secretary). Runs on the club's NetFirms hosting. Nothing is stored except a
 // short-lived per-visitor counter (to slow down spam) in the server's temp folder.
 // Managed in GitHub (public/questionnaire.php). Edit there, not on the server.
@@ -15,7 +15,7 @@ function reply($ok, $msg = '', $code = 200) {
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') reply(false, 'POST only', 405);
 
 $domain = 'torontorevolverclub.com';
-$to = "president@$domain";
+$to = "mentor@$domain";
 $cc = "membershipsecretary@$domain";
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
@@ -66,7 +66,7 @@ if (!$ok) reply(false, 'mail() failed', 500);
 // Automatic confirmation to the applicant (fixed text only).
 $ackBody = "Hello $name,\n\n"
          . "Thank you for completing the Toronto Revolver Club applicant questionnaire. Your answers have been "
-         . "received by the club's President and Membership Secretary, who will be in touch by email.\n\n"
+         . "received by the club's Mentor and Membership Secretary, who will be in touch by email.\n\n"
          . "This is an automatic confirmation. If you need to add anything, simply reply to this email.\n\n"
          . "Toronto Revolver Club\nhttps://torontorevolverclub.com\n";
 $ackHeaders = "From: Toronto Revolver Club <webmaster@$domain>\r\nReply-To: $cc\r\n"
