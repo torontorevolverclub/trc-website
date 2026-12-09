@@ -504,7 +504,7 @@ async function calLoadGoogle() {
             fetch('https://formsubmit.co/ajax/' + to.join('@'), { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
                 .then(r => r.json().then(j => ({ ok: r.ok, j })))
                 .then(res => {
-                    if (res.ok && String(res.j.success) === 'true') { f.reset(); show('THANK YOU. YOUR MESSAGE WAS SENT TO THE ' + role.toUpperCase() + '.'); }
+                    if (res.ok && String(res.j.success) === 'true') { f.reset(); show('THANK YOU. YOUR MESSAGE WAS SENT TO THE ' + role.toUpperCase() + '.'); setTimeout(() => { closeModal('contactModal'); feedback.classList.add('hidden'); showToast('Message sent to the ' + role); }, 2000); }
                     else throw new Error((res.j && res.j.message) || 'send failed');
                 })
                 .catch(err => {
