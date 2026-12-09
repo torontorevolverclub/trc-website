@@ -2,6 +2,7 @@
 # Connection details live in GitHub secrets (Settings > Secrets and variables > Actions):
 #   SFTP_HOST, SFTP_PORT, SFTP_USER, SFTP_PASSWORD, SFTP_DIR
 # Port 21 = FTP (with TLS); any other port = SFTP.
+# NetFirms' SFTP server only offers older ssh-rsa host keys, so they are allowed explicitly.
 # Uploads new and changed files only; it never deletes anything on the server.
 # Nobody edits files on NetFirms directly: the next push would overwrite them.
 name: Deploy to NetFirms
@@ -43,6 +44,7 @@ jobs:
           lftp -p "$P" -u "$USERNAME" --env-password "$PROTO://$HOST" -e "
             set net:max-retries 2; set net:timeout 30;
             set sftp:auto-confirm yes;
+            set sftp:connect-program \"ssh -a -x -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o StrictHostKeyChecking=accept-new\";
             set ftp:ssl-force true; set ftp:ssl-protect-data true;
             mirror --reverse --verbose --parallel=4 public/ \"$DIR\";
             bye"
