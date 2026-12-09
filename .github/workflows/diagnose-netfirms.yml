@@ -1,0 +1,26 @@
+# Temporary: checks what NetFirms serves and where files landed. Prints no secrets.
+name: Diagnose NetFirms
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.SFTP_HOST }}
+      PORT: ${{ secrets.SFTP_PORT }}
+      USERNAME: ${{ secrets.SFTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+    steps:
+      - name: HTTP checks
+        run: |
+          for u in /test/ /test/index.html /test/robots.txt /test/site.js /events.html /nope-404.html; do
+            echo "=== $u"; curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}\n' "https://torontorevolverclub.com$u"
+            curl -sI "https://torontorevolverclub.com$u" | grep -iE '^(server|location|x-powered|content-type)' || true
+          done
+          echo "=== body of /test/index.html (first 300 chars)"; curl -s https://torontorevolverclub.com/test/index.html | head -c 300; echo
+      - name: Remote listing
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          mkdir -p ~/.ssh && printf 'Host *\n  HostKeyAlgorithms +ssh-rsa\n  PubkeyAcceptedAlgorithms +ssh-rsa\n  StrictHostKeyChecking accept-new\n' > ~/.ssh/config
+          lftp -p "$PORT" -u "$USERNAME" --env-password "sftp://$HOST" -e "set sftp:auto-confirm yes; echo '--- pwd'; pwd; echo '--- /'; cls -la /; echo '--- public_html (top)'; cls -la public_html | head -40; echo '--- public_html/test'; cls -la public_html/test | head -40; echo '--- test'; cls -la test | head -10; bye"
