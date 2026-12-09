@@ -490,15 +490,15 @@ async function calLoadGoogle() {
             data.append('role', role);
             const show = (msg) => { feedback.textContent = msg; feedback.classList.remove('hidden'); };
             btn.disabled = true; show('SENDING…');
-            fetch('/contact.php', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
-                .then(r => r.json().then(j => ({ ok: r.ok, j })))
+            fetch('/contact.php', { method: 'POST', body: data, credentials: 'same-origin' })
+                .then(r => r.text().then(t => { let j; try { j = JSON.parse(t); } catch (x) { j = { message: 'HTTP ' + r.status }; } return { ok: r.ok, j }; }))
                 .then(res => {
                     if (res.ok && String(res.j.success) === 'true') { f.reset(); show('THANK YOU. YOUR MESSAGE WAS SENT TO THE ' + role.toUpperCase() + '.'); setTimeout(() => { closeModal('contactModal'); feedback.classList.add('hidden'); showToast('Message sent to the ' + role); }, 2000); }
                     else throw new Error((res.j && res.j.message) || 'send failed');
                 })
                 .catch(err => {
                     const m = (err && err.message) || '';
-                    show(/too many/i.test(m) ? 'TOO MANY MESSAGES. PLEASE TRY AGAIN IN A FEW MINUTES.' : 'SORRY, YOUR MESSAGE COULDN’T BE SENT. PLEASE TRY AGAIN IN A FEW MINUTES.');
+                    show(/too many/i.test(m) ? 'TOO MANY MESSAGES. PLEASE TRY AGAIN IN A FEW MINUTES.' : 'SORRY, YOUR MESSAGE COULDN’T BE SENT. PLEASE TRY AGAIN IN A FEW MINUTES.' + (m ? ' (' + m.toUpperCase() + ')' : ''));
                     if (m) console.warn('Contact form:', m);
                 })
                 .then(() => { btn.disabled = false; });
