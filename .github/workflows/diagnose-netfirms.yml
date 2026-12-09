@@ -18,3 +18,5 @@ jobs:
           echo "=== POST urlencoded neutral names"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' --data 'n=X&e=bad&m=hello&r=President' "$U"
           echo "=== POST empty"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -X POST -H 'Origin: https://torontorevolverclub.com' "$U"
           echo "=== POST multipart with _honey"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' -F _honey= -F name=X -F email=bad -F message=hello -F role=President "$U"
+          echo "=== POST multipart + Accept JSON"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Accept: application/json' -H 'Origin: https://torontorevolverclub.com' -F name=X -F email=bad -F message=hello -F role=President "$U"
+          echo "=== POST multipart + Accept */*"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Accept: */*' -H 'Origin: https://torontorevolverclub.com' -F name=X -F email=bad -F message=hello -F role=President "$U"
