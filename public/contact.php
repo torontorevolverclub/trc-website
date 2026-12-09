@@ -75,6 +75,8 @@ $headers = "From: TRC Website <webmaster@$domain>\r\n"
          . "Content-Type: text/plain; charset=UTF-8\r\n"
          . "Content-Transfer-Encoding: 8bit\r\n"
          . "X-Mailer: TRC-website";
+// Membership Secretary messages are also copied to the Mentor Facilitator.
+if ($roles[$role] === 'membershipsecretary') $headers = "Cc: mentor@$domain\r\n" . $headers;
 
 $encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 $ok = @mail($to, $encSubject, $body, $headers, '-f webmaster@' . $domain);
