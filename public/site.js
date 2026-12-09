@@ -490,8 +490,15 @@ async function calLoadGoogle() {
             data.append('role', role);
             const show = (msg) => { feedback.textContent = msg; feedback.classList.remove('hidden'); };
             btn.disabled = true; show('SENDING…');
-            fetch('/contact.php', { method: 'POST', body: data, credentials: 'same-origin' })
-                .then(r => r.text().then(t => { let j; try { j = JSON.parse(t); } catch (x) { j = { message: 'HTTP ' + r.status }; } return { ok: r.ok, j }; }))
+            // NetFirms' bot check can answer the first POST with a 409 page that sets a cookie; set it and retry once.
+            const post = (retry) => fetch('/contact.php', { method: 'POST', body: data, credentials: 'same-origin' })
+                .then(r => r.text().then(t => {
+                    const ck = r.status === 409 && t.match(/document\.cookie\s*=\s*"([^"]+)"/);
+                    if (ck && retry) { document.cookie = ck[1] + '; path=/; SameSite=Lax'; return post(false); }
+                    let j; try { j = JSON.parse(t); } catch (x) { j = { message: 'HTTP ' + r.status }; }
+                    return { ok: r.ok, j };
+                }));
+            post(true)
                 .then(res => {
                     if (res.ok && String(res.j.success) === 'true') { f.reset(); show('THANK YOU. YOUR MESSAGE WAS SENT TO THE ' + role.toUpperCase() + '.'); setTimeout(() => { closeModal('contactModal'); feedback.classList.add('hidden'); showToast('Message sent to the ' + role); }, 2000); }
                     else throw new Error((res.j && res.j.message) || 'send failed');
