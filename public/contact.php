@@ -86,6 +86,9 @@ $ackSubject = 'Toronto Revolver Club: we received your message';
 $ackBody = "Hello $name,\n\n"
          . "Thank you for contacting the Toronto Revolver Club. Your message to the $role has been received, "
          . "and we will reply by email as soon as we can.\n\n"
+         . "Interested in joining the club to take part in competitive sport pistol shooting? "
+         . "Please complete our short applicant questionnaire (about 10 minutes):\n"
+         . "https://torontorevolverclub.com/questionnaire.html\n\n"
          . "This is an automatic confirmation. If you need to add anything, simply reply to this email.\n\n"
          . "Toronto Revolver Club\nhttps://torontorevolverclub.com\n";
 $ackHeaders = "From: Toronto Revolver Club <webmaster@$domain>\r\n"
