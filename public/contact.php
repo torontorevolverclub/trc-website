@@ -76,6 +76,26 @@ $headers = "From: TRC Website <webmaster@$domain>\r\n"
          . "Content-Transfer-Encoding: 8bit\r\n"
          . "X-Mailer: TRC-website";
 
-$ok = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, $headers, '-f webmaster@' . $domain);
-if (!$ok) reply(false, 'send failed', 500);
+$encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+$ok = @mail($to, $encSubject, $body, $headers, '-f webmaster@' . $domain);
+if (!$ok) $ok = @mail($to, $encSubject, $body, $headers);   // some hosts refuse the -f option
+if (!$ok) reply(false, 'mail() failed', 500);
+
+// Automatic "we received your message" email to the sender (fixed text only, so it can't be misused).
+$ackSubject = 'Toronto Revolver Club: we received your message';
+$ackBody = "Hello $name,\n\n"
+         . "Thank you for contacting the Toronto Revolver Club. Your message to the $role has been received, "
+         . "and we will reply by email as soon as we can.\n\n"
+         . "This is an automatic confirmation. If you need to add anything, simply reply to this email.\n\n"
+         . "Toronto Revolver Club\nhttps://torontorevolverclub.com\n";
+$ackHeaders = "From: Toronto Revolver Club <webmaster@$domain>\r\n"
+            . "Reply-To: $to\r\n"
+            . "MIME-Version: 1.0\r\n"
+            . "Content-Type: text/plain; charset=UTF-8\r\n"
+            . "Content-Transfer-Encoding: 8bit\r\n"
+            . "Auto-Submitted: auto-replied\r\n"
+            . "X-Mailer: TRC-website";
+$ackEnc = '=?UTF-8?B?' . base64_encode($ackSubject) . '?=';
+if (!@mail($email, $ackEnc, $ackBody, $ackHeaders, '-f webmaster@' . $domain)) @mail($email, $ackEnc, $ackBody, $ackHeaders);
+
 reply(true);
