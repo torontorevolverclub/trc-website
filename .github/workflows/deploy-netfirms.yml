@@ -40,11 +40,13 @@ jobs:
         if: steps.chk.outputs.go == 'yes'
         run: |
           P="${PORT:-22}"
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf 'Host *\n  HostKeyAlgorithms +ssh-rsa\n  PubkeyAcceptedAlgorithms +ssh-rsa\n  StrictHostKeyChecking accept-new\n' > ~/.ssh/config
+          chmod 600 ~/.ssh/config
           if [ "$P" = "21" ]; then PROTO=ftp; else PROTO=sftp; fi
           lftp -p "$P" -u "$USERNAME" --env-password "$PROTO://$HOST" -e "
             set net:max-retries 2; set net:timeout 30;
             set sftp:auto-confirm yes;
-            set sftp:connect-program \"ssh -a -x -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o StrictHostKeyChecking=accept-new\";
             set ftp:ssl-force true; set ftp:ssl-protect-data true;
             mirror --reverse --verbose --parallel=4 public/ \"$DIR\";
             bye"
