@@ -11,10 +11,10 @@ jobs:
         run: |
           UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
           U=https://torontorevolverclub.com/contact.php
-          echo "=== ping curl-UA";   curl -s -w ' [HTTP %{http_code}]\n' "$U?ping=1"
-          echo "=== ping browser-UA"; curl -s -A "$UA" -w ' [HTTP %{http_code}]\n' "$U?ping=1"
-          echo "=== POST multipart browser-UA"; curl -s -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' -F name=X -F email=bad -F message=hello -F role=President "$U"
-          echo "=== POST urlencoded browser-UA"; curl -s -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' --data 'name=X&email=bad&message=hello&role=President' "$U"
-          echo "=== POST urlencoded neutral names"; curl -s -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' --data 'n=X&e=bad&m=hello&r=President' "$U"
-          echo "=== POST empty"; curl -s -A "$UA" -w ' [HTTP %{http_code}]\n' -X POST -H 'Origin: https://torontorevolverclub.com' "$U"
-          echo "=== POST multipart with _honey"; curl -s -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' -F _honey= -F name=X -F email=bad -F message=hello -F role=President "$U"
+          echo "=== ping curl-UA";   curl -s -b humans_21909=1 -w ' [HTTP %{http_code}]\n' "$U?ping=1"
+          echo "=== ping browser-UA"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' "$U?ping=1"
+          echo "=== POST multipart browser-UA"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' -F name=X -F email=bad -F message=hello -F role=President "$U"
+          echo "=== POST urlencoded browser-UA"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' --data 'name=X&email=bad&message=hello&role=President' "$U"
+          echo "=== POST urlencoded neutral names"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' --data 'n=X&e=bad&m=hello&r=President' "$U"
+          echo "=== POST empty"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -X POST -H 'Origin: https://torontorevolverclub.com' "$U"
+          echo "=== POST multipart with _honey"; curl -s -b humans_21909=1 -A "$UA" -w ' [HTTP %{http_code}]\n' -H 'Origin: https://torontorevolverclub.com' -F _honey= -F name=X -F email=bad -F message=hello -F role=President "$U"
