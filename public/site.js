@@ -477,31 +477,20 @@ async function calLoadGoogle() {
             });
         });
 
-        // Contact form: each Recipient choice is emailed (via FormSubmit) to that role's club address.
-        // Nothing is stored on this website. Addresses are split so they aren't plain text in the page.
-        // After each inbox clicks FormSubmit's activation link, its address can be swapped for the alias in that email.
-        const CONTACT_TO = {
-            'President': ['president', 'torontorevolverclub.com'],
-            'Membership Secretary': ['membershipsecretary', 'torontorevolverclub.com'],
-            'Match Director': ['matchdirector', 'torontorevolverclub.com'],
-            'Club Treasurer': ['treasurer', 'torontorevolverclub.com']
-        };
+        // Contact form: each Recipient choice is emailed by the club's own NetFirms hosting
+        // (public/contact.php, which maps the role to its club mailbox). Nothing is stored on this website.
         function handleContactSubmit(e) {
             e.preventDefault();
             const f = e.target;
             const feedback = document.getElementById('inquiryFeedback');
             const btn = f.querySelector('button[type="submit"]');
             const role = (f.querySelector('select')?.selectedOptions[0]?.text || 'Membership Secretary').replace(/\s*\(.*\)$/, '');
-            const to = CONTACT_TO[role] || CONTACT_TO['Membership Secretary'];
             const data = new FormData(f);
             if (data.get('_honey')) return;
-            data.delete('_honey');
-            data.append('_subject', 'TRC website: message for the ' + role);
-            data.append('_replyto', data.get('email') || '');
-            data.append('_template', 'table');
+            data.append('role', role);
             const show = (msg) => { feedback.textContent = msg; feedback.classList.remove('hidden'); };
             btn.disabled = true; show('SENDING…');
-            fetch('https://formsubmit.co/ajax/' + to.join('@'), { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
+            fetch('/contact.php', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
                 .then(r => r.json().then(j => ({ ok: r.ok, j })))
                 .then(res => {
                     if (res.ok && String(res.j.success) === 'true') { f.reset(); show('THANK YOU. YOUR MESSAGE WAS SENT TO THE ' + role.toUpperCase() + '.'); setTimeout(() => { closeModal('contactModal'); feedback.classList.add('hidden'); showToast('Message sent to the ' + role); }, 2000); }
@@ -509,8 +498,8 @@ async function calLoadGoogle() {
                 })
                 .catch(err => {
                     const m = (err && err.message) || '';
-                    show(/activat/i.test(m) ? 'THIS FORM IS WAITING FOR ACTIVATION BY THE CLUB. PLEASE TRY AGAIN LATER.' : 'SORRY, YOUR MESSAGE COULDN’T BE SENT. PLEASE TRY AGAIN IN A FEW MINUTES.');
-                    if (m) console.warn('FormSubmit:', m);
+                    show(/too many/i.test(m) ? 'TOO MANY MESSAGES. PLEASE TRY AGAIN IN A FEW MINUTES.' : 'SORRY, YOUR MESSAGE COULDN’T BE SENT. PLEASE TRY AGAIN IN A FEW MINUTES.');
+                    if (m) console.warn('Contact form:', m);
                 })
                 .then(() => { btn.disabled = false; });
         }
