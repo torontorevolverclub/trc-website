@@ -1,0 +1,48 @@
+# Uploads the site (public/) to NetFirms whenever changes are pushed to main.
+# Connection details live in GitHub secrets (Settings > Secrets and variables > Actions):
+#   SFTP_HOST, SFTP_PORT, SFTP_USER, SFTP_PASSWORD, SFTP_DIR
+# Port 21 = FTP (with TLS); any other port = SFTP.
+# Uploads new and changed files only; it never deletes anything on the server.
+# Nobody edits files on NetFirms directly: the next push would overwrite them.
+name: Deploy to NetFirms
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-netfirms
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.SFTP_HOST }}
+      PORT: ${{ secrets.SFTP_PORT }}
+      USERNAME: ${{ secrets.SFTP_USER }}
+      LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+      DIR: ${{ secrets.SFTP_DIR }}
+    steps:
+      - name: Check secrets
+        id: chk
+        run: |
+          if [ -z "$HOST" ] || [ -z "$USERNAME" ] || [ -z "$LFTP_PASSWORD" ] || [ -z "$DIR" ]; then
+            echo "NetFirms secrets not set yet; skipping upload."; echo "go=no" >> "$GITHUB_OUTPUT"
+          else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.go == 'yes'
+      - name: Install lftp
+        if: steps.chk.outputs.go == 'yes'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload public/ to NetFirms
+        if: steps.chk.outputs.go == 'yes'
+        run: |
+          P="${PORT:-22}"
+          if [ "$P" = "21" ]; then PROTO=ftp; else PROTO=sftp; fi
+          lftp -p "$P" -u "$USERNAME" --env-password "$PROTO://$HOST" -e "
+            set net:max-retries 2; set net:timeout 30;
+            set sftp:auto-confirm yes;
+            set ftp:ssl-force true; set ftp:ssl-protect-data true;
+            mirror --reverse --verbose --parallel=4 public/ \"$DIR\";
+            bye"
