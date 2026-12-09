@@ -31,7 +31,7 @@ $roles = [
 
 // Only accept posts from the club's own pages.
 $origin = $_SERVER['HTTP_ORIGIN'] ?? ($_SERVER['HTTP_REFERER'] ?? '');
-if ($origin !== '' && !preg_match('#^https?://(www\.)?' . preg_quote($domain, '#') . '(/|$)#i', $origin)) {
+if ($origin !== '' && !preg_match('#^https?://(www\.)?torontorevolverclub\.(com|ca)(/|$)#i', $origin)) {
     reply(false, 'Not allowed', 403);
 }
 
