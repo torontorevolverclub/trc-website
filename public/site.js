@@ -412,7 +412,7 @@ function calFromGoogle(item, src) {
 async function calLoadGoogle() {
     const key = window.TRC_GCAL_KEY;
     if (!key || /PASTE_KEY/.test(key)) return;
-    const from = new Date(); from.setDate(from.getDate() - 62);
+    const from = new Date(); from.setDate(from.getDate() - 400);
     const to = new Date(); to.setDate(to.getDate() + 400);
     const get = async (src) => {
         const url = 'https://www.googleapis.com/calendar/v3/calendars/' + encodeURIComponent(GCAL_IDS[src]) + '/events?singleEvents=true&orderBy=startTime&maxResults=2500&timeZone=America%2FToronto' +
