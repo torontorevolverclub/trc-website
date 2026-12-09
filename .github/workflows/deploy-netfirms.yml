@@ -48,5 +48,5 @@ jobs:
             set net:max-retries 2; set net:timeout 30;
             set sftp:auto-confirm yes;
             set ftp:ssl-force true; set ftp:ssl-protect-data true;
-            mirror --reverse --verbose --parallel=4 public/ \"$DIR\";
+            mirror --reverse --verbose --parallel=4 public/ $DIR;
             bye"
