@@ -121,10 +121,10 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
             { key: 'wed-night', cat: 'trc', weekday: 3, start: '17:00', end: '24:00', short: 'Club Night', badge: 'TRC CLUB NIGHT',
               title: 'TRC Club Night',
               desc: 'The weekly TRC club night on the range.' },
-            { cat: 'rental', weekday: 0, start: '17:00', short: 'Golden Mile', badge: 'RANGE RENTAL', title: 'Golden Mile (Rental Club)', desc: RENTAL_DESC },
-            { cat: 'rental', weekday: 2, start: '17:00', short: 'Durham Sport', badge: 'RANGE RENTAL', title: 'Durham Sport (Rental Club)', desc: RENTAL_DESC },
-            { cat: 'rental', weekday: 4, start: '17:00', short: 'Maple Leaf', badge: 'RANGE RENTAL', title: 'Maple Leaf (Rental Club)', desc: RENTAL_DESC },
-            { cat: 'rental', weekday: 5, start: '17:00', short: 'Pape', badge: 'RANGE RENTAL', title: 'Pape (Rental Club)', desc: RENTAL_DESC }
+            { cat: 'rental', weekday: 0, start: '17:00', short: 'Golden Mile Club', badge: 'RANGE RENTAL', title: 'Golden Mile Club (Rental Club)', desc: RENTAL_DESC },
+            { cat: 'rental', weekday: 2, start: '17:00', short: 'Durham Sport Shooters', badge: 'RANGE RENTAL', title: 'Durham Sport Shooters (Rental Club)', desc: RENTAL_DESC },
+            { cat: 'rental', weekday: 4, start: '17:00', short: 'Maple Leaf Revolver Club', badge: 'RANGE RENTAL', title: 'Maple Leaf Revolver Club (Rental Club)', desc: RENTAL_DESC },
+            { cat: 'rental', weekday: 5, start: '17:00', short: 'Pape Revolver Club', badge: 'RANGE RENTAL', title: 'Pape Revolver Club (Rental Club)', desc: RENTAL_DESC }
         ];
 
         const CAL_DATED = [
@@ -516,12 +516,12 @@ async function calLoadGoogle() {
         // Segments: [startHour, endHour, type]. type: member | club | rental
         const HOURS = [
             { day: 'Mon', segs: [[7, 24, 'member']], note: 'See schedule' },
-            { day: 'Tue', segs: [[7, 17, 'member'], [17, 24, 'rental', 'Durham Sport']] },
+            { day: 'Tue', segs: [[7, 17, 'member'], [17, 24, 'rental', 'Durham Sport Shooters']] },
             { day: 'Wed', segs: [[7, 17, 'member'], [17, 24, 'club']] },
-            { day: 'Thu', segs: [[7, 17, 'member'], [17, 24, 'rental', 'Maple Leaf']] },
-            { day: 'Fri', segs: [[7, 17, 'member'], [17, 24, 'rental', 'Pape']] },
+            { day: 'Thu', segs: [[7, 17, 'member'], [17, 24, 'rental', 'Maple Leaf Revolver Club']] },
+            { day: 'Fri', segs: [[7, 17, 'member'], [17, 24, 'rental', 'Pape Revolver Club']] },
             { day: 'Sat', segs: [[7, 24, 'member']] },
-            { day: 'Sun', segs: [[7, 17, 'member'], [17, 24, 'rental', 'Golden Mile']] }
+            { day: 'Sun', segs: [[7, 17, 'member'], [17, 24, 'rental', 'Golden Mile Club']] }
         ];
         
 // New-layout hours chart (Range page)
