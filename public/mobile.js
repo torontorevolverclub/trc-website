@@ -11,10 +11,10 @@
 
     // ---------- Bottom tab bar ----------
     const tabs = [
-        { id: 'home',   icon: 'fa-house',        label: 'Home',   href: onHome ? '#' : 'index.html', top: onHome },
+        { id: 'home',   icon: 'fa-house',        label: 'Home',   href: onHome ? '#' : '/', top: onHome },
         { id: 'hours',  icon: 'fa-clock',        label: 'Hours',  href: 'range.html#hours' },
         { id: 'safety', icon: 'fa-shield-halved', label: 'Safety', href: 'safety.html' },
-        { id: 'events', icon: 'fa-calendar-days', label: 'Events', href: 'index.html#calendar' },
+        { id: 'events', icon: 'fa-calendar-days', label: 'Events', href: '/#calendar' },
         { id: 'portal', icon: 'fa-users',        label: 'Members', href: 'members.html' }
     ];
     const active = isSafety ? 'safety' : isPortal ? 'portal' : 'home';

@@ -579,7 +579,7 @@ async function calLoadGoogle() {
     if (document.getElementById('mTabBar')) return;
     const page = location.pathname.split('/').pop() || 'index.html';
     const tabs = [
-        ['home', 'fa-house', 'Home', '/index.html'],
+        ['home', 'fa-house', 'Home', '/'],
         ['hours', 'fa-clock', 'Hours', '/range.html#hours'],
         ['safety', 'fa-shield-halved', 'Safety', '/safety.html'],
         ['events', 'fa-calendar-days', 'Events', '#calendar'],
