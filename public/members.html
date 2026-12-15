@@ -89,7 +89,38 @@
 .mcol{display:flex;flex-direction:column;gap:1rem}
 .mcu{flex:1;display:flex;flex-direction:column}.mcu .mfoot{margin-top:auto;padding-top:.9rem}
 @media (max-width:760px){.mbr .mgrid{grid-template-columns:1fr}}
-</style>
+.mcard.gold .mfees{margin-top:.75rem}
+#feesDlg{margin:auto;border:0;border-radius:.9rem;padding:0;max-width:30rem;width:calc(100% - 2rem);box-shadow:0 24px 48px -12px rgba(0,20,137,.45)}
+#feesDlg::backdrop{background:rgba(6,18,94,.55)}
+#feesDlg .fh{display:flex;justify-content:space-between;align-items:center;background:var(--royal);color:#fff;padding:.85rem 1.1rem;border-bottom:3px solid var(--gold)}
+#feesDlg .fh b{font:700 1.15rem/1.1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+#feesDlg .fh button{background:none;border:0;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;padding:0 .2rem}
+#feesDlg .fb{padding:.9rem 1.1rem 1.1rem}
+#feesDlg table{width:100%;border-collapse:collapse;font-size:.88rem}
+#feesDlg th{text-align:left;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#64748B;padding:0 0 .4rem;border-bottom:1px solid #E2E8F0}
+#feesDlg th.r,#feesDlg td.r{text-align:right}
+#feesDlg td{padding:.55rem 0;border-bottom:1px solid #F1F5F9;color:#0F172A;vertical-align:top}
+#feesDlg td small{display:block;color:#64748B;font-size:.75rem}
+#feesDlg td.r b{font-size:1rem;color:var(--royal)}
+#feesDlg td.r small{white-space:nowrap}
+#feesDlg .fn{margin-top:.75rem;font-size:.8rem;color:#475569}
+#renew .rdead{display:flex;gap:.7rem;align-items:center;background:var(--royal);color:#fff;border-radius:.6rem;padding:.7rem .9rem;margin-bottom:.8rem;border-left:5px solid var(--gold)}
+#renew .rdead i{color:var(--gold);font-size:1.3rem}
+#renew .rdead b{display:block;font:700 1.05rem/1.15 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em}
+#renew .rdead span{display:block;font-size:.8rem;color:#CBD5E1;margin-top:.15rem}
+#renew .ract{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem}
+.rbtn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.65rem .6rem;border-radius:.55rem;border:1.5px solid var(--royal);background:#fff;color:var(--royal);font:700 .9rem/1 Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.rbtn-gold{background:var(--gold);border-color:var(--gold);color:#06125E;box-shadow:0 4px 12px -4px rgba(180,140,20,.6)}
+.rbtn:hover{filter:brightness(.96)}
+@media (max-width:480px){#renew .ract .rbtn{font-size:.78rem;letter-spacing:.02em;padding:.6rem .4rem}}
+#renew .rk{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#B45309;margin-bottom:.45rem}
+#renew .rways{display:grid;gap:.5rem}
+#renew .rway{display:flex;gap:.65rem;background:#fff;border:1px solid rgba(0,20,137,.12);border-radius:.55rem;padding:.65rem .75rem}
+#renew .rway .rn{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--royal);color:var(--gold);display:flex;align-items:center;justify-content:center;font:700 .72rem 'JetBrains Mono',monospace}
+#renew .rway b{color:var(--ink);font-size:.92rem}
+#renew .rway p{margin:.1rem 0 0;font-size:.83rem;color:#475569;line-height:1.4}
+#renew .rway .mem{margin-top:.45rem!important;font-size:.78rem}
+@media (max-width:520px){</style>
 </head>
 <body>
 <header class="hdr"><div class="in">
@@ -104,7 +135,7 @@
 <section class="blk pb"><div class="in"><div class="mgrid">
   <div class="mcard"><div class="mk">Club notices</div>
     <ul class="mn">
-      <li><h4>Annual dues renewal now open</h4><p>Renew by Interac e-Transfer, or in person at the Annual Turkey Shoot. Please include your full name in the memo.</p></li>
+      <li><h4>2027 dues renewal now open</h4><p>Please renew by <b>December 31, 2026</b>; a 20% late-payment surcharge applies after that. Pay by Interac e-Transfer, at the club on Wednesday nights up to December 16, or by mail, and return the renewal form with your payment. <a class="mlink" href="#renew">See Membership Renewal below.</a></p></li>
       <li><h4>Range Officer volunteers wanted</h4><p>Certified ROs: please let the Board know your availability so every firing line stays supervised.</p></li>
       <li id="turkeyNotice"><h4>Turkey Shoot date coming soon</h4><p>The Board will confirm this year’s date shortly. Watch this space and the club calendar.</p></li>
     </ul>
@@ -128,8 +159,15 @@
   </div>
   </div>
   <div class="mcard gold" id="renew"><svg class="rbadge" viewBox="0 0 420 76" role="img" aria-label="Membership renewal"><defs><clipPath id="rbc"><rect x="1" y="1" width="418" height="74" rx="10"/></clipPath></defs><g clip-path="url(#rbc)"><rect width="420" height="76" fill="#fff"/><path d="M196 0H420V76H176Z" fill="#001489"/></g><rect x="1" y="1" width="418" height="74" rx="10" fill="none" stroke="#001489" stroke-width="2"/><text x="16" y="52" textLength="160" lengthAdjust="spacingAndGlyphs" font-family="Oswald,'DejaVu Sans Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="38" fill="#001489">MEMBERSHIP</text><text x="200" y="52" textLength="128" lengthAdjust="spacingAndGlyphs" font-family="Oswald,'DejaVu Sans Condensed','Arial Narrow',sans-serif" font-weight="700" font-size="38" fill="#EAB308">RENEWAL</text><circle cx="378" cy="38" r="33" fill="#fff"/><image href="trc-crest.svg" x="347" y="7" width="62" height="62"/></svg>
-    <ol class="rsteps"><li><span>1</span><div><b>Send an Interac e&#8209;Transfer</b> to the Club Treasurer:</div></li><li><span>2</span><div><b>Put your full name</b> in the memo.</div></li><li><span>3</span><div><b>Or pay in person</b> by cash or cheque at the Annual Turkey Shoot.</div></li></ol>
-    <span class="mem"><span class="memt">dues@torontorevolverclub.com</span><button type="button" class="memcp" aria-label="Copy email address" title="Copy email address" onclick="copyDues(this)"><svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="memok" aria-live="polite"></span></button></span>
+    <div class="rdead"><i class="fa-solid fa-calendar-check"></i><div><b>Renew by December 31, 2026</b><span>After that, a 20% late-payment surcharge applies (club by-laws).</span></div></div>
+    <div class="ract"><a class="rbtn rbtn-gold" href="docs/trc-membership-renewal-form-2027.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i>Renewal form (PDF)</a><button type="button" class="rbtn" onclick="document.getElementById('feesDlg').showModal()"><i class="fa-solid fa-tag"></i>2027 membership fees</button></div>
+    <div class="rk">Three ways to pay</div>
+    <div class="rways">
+      <div class="rway"><span class="rn">1</span><div><b>Interac e&#8209;Transfer</b><p>Send to the address below. Put your full name in the memo.</p><span class="mem"><span class="memt">dues@torontorevolverclub.com</span><button type="button" class="memcp" aria-label="Copy email address" title="Copy email address" onclick="copyDues(this)"><svg class="i1" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="i2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="memok" aria-live="polite"></span></button></span></div></div>
+      <div class="rway"><span class="rn">2</span><div><b>At the club</b><p>Cash or cheque, any Wednesday night up to December 16, 2026.</p></div></div>
+      <div class="rway"><span class="rn">3</span><div><b>By mail</b><p>Toronto Revolver Club, PO Box 92042, Scarborough RPO, Bridlewood Mall, Ontario M1W&nbsp;3Y8</p></div></div>
+    </div>
+
   </div>
   <div class="mcard"><div class="mk">Club documents</div>
     <div class="mdocs">
@@ -189,5 +227,7 @@ function trcTurkey(){
 trcTurkey(); document.addEventListener('trc:calendar',trcTurkey);
 
 </script>
+<dialog id="feesDlg" aria-labelledby="feesT"><div class="fh"><b id="feesT">2027 membership fees</b><button type="button" aria-label="Close" onclick="this.closest('dialog').close()">&times;</button></div><div class="fb"><table><thead><tr><th>Membership</th><th class="r">Fee</th></tr></thead><tbody><tr><td>Full Member</td><td class="r"><b>$405.00</b></td></tr><tr><td>Senior Member</td><td class="r"><b>$365.00</b></td></tr><tr><td>Family Members</td><td class="r"><b>$590.00</b></td></tr><tr><td>Full Member<small>with CSSA lifetime membership</small></td><td class="r"><b>$350.00</b></td></tr><tr><td>Senior Member<small>with CSSA lifetime membership</small></td><td class="r"><b>$310.00</b></td></tr><tr><td>Air Gun</td><td class="r"><b>$165.00</b></td></tr></tbody></table><p class="fn"><b>All fees include HST.</b> Please fill out the TRC Membership Renewal Form and return it to the club at time of renewal.</p></div></dialog>
+<script>document.getElementById('feesDlg').addEventListener('click',function(e){if(e.target===this)this.close();});</script>
 </body>
 </html>
