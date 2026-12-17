@@ -92,6 +92,7 @@
  .in{padding:0 1rem}
  .hdr .in{height:4rem;gap:.6rem}.nav,.portal{display:none}.burger{display:flex}
  .brand{min-width:0}.brand img{width:2.4rem;height:2.4rem}.wm{display:block;font-size:.85rem;letter-spacing:.03em;white-space:normal;max-width:9rem;line-height:1.08}
+ .hdr .in{padding:0 .8rem;gap:.4rem}.burger{width:2.4rem;height:2.4rem}.brand{gap:.5rem}.brand img{width:3.1rem;height:3.1rem}.wm{font-size:1.1rem;max-width:none;white-space:nowrap;letter-spacing:.015em;line-height:1}
  .join{padding:.55rem .75rem;font-size:.8rem}
  .hero .in{grid-template-columns:1fr;padding-top:2rem;padding-bottom:2.25rem;gap:0}
  .hero{position:relative;overflow:hidden}.hero .in{position:relative;z-index:1}.hero .in>div{position:relative;z-index:2}.hero-crest{position:absolute;right:-5rem;top:4.5rem;width:20rem;height:20rem;opacity:.15;box-shadow:none;z-index:0;pointer-events:none}
@@ -418,7 +419,7 @@ html,body{max-width:100%;overflow-x:clip}
 }
 @media (max-width:640px){.hero-crest{top:4.2rem;right:-1rem}}
 @media (max-width:640px){.hero-crest{top:1.4rem;right:-1.4rem;width:13.5rem;height:13.5rem}}
-@media (max-width:640px){.wm{white-space:nowrap!important;max-width:none!important;font-size:.9rem!important;letter-spacing:.03em!important}} @media (max-width:370px){.wm{display:block!important;font-size:.78rem!important;letter-spacing:.01em!important}}
+@media (max-width:640px){.wm{white-space:nowrap!important;max-width:none!important;font-size:1.1rem!important;letter-spacing:.015em!important}} @media (max-width:370px){.wm{display:block!important;font-size:.78rem!important;letter-spacing:.01em!important}}
 
 /* Safety hub: phone quiz button + documents drop-down */
 .qz-m{display:none}
@@ -538,3 +539,7 @@ html{scrollbar-gutter:stable}
 
 /* Desktop hero crest: centred over Range Hours card; raised halfway toward heading (Mike 11-27) */
 @media (min-width:1025px){.hero-crest{justify-self:end;margin-right:calc(40% - 10.1667rem);position:relative;top:-3rem}}
+
+/* Small phones: keep the one-line club name clear of the menu button */
+@media (max-width:389px){.brand img{width:2.6rem;height:2.6rem}.wm{font-size:.95rem!important}}
+@media (max-width:340px){.wm{font-size:.8rem!important}}
