@@ -189,17 +189,96 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
             return list.filter(ev => calShown(ev.cat)).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
         }
 
-        function calEventCard(ev, timeLabel) {
+
+        /* ---- Event pop-up ---- */
+        const calPop = [];
+        function calEsc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+        function calLongDate(key) {
+            const [y, m, d] = key.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            return WEEKDAYS[dt.getDay()] + ', ' + MONTHS[m - 1] + ' ' + d + ', ' + y;
+        }
+        function calIcs(item) {
+            const ev = item.ev, key = item.date;
+            const stamp = (k, t) => {
+                let [h, mi] = t.split(':').map(Number), [y, m, d] = k.split('-').map(Number);
+                const dt = new Date(y, m - 1, d, h, mi);
+                return dt.getFullYear() + String(dt.getMonth() + 1).padStart(2, '0') + String(dt.getDate()).padStart(2, '0') + 'T' + String(dt.getHours()).padStart(2, '0') + String(dt.getMinutes()).padStart(2, '0') + '00';
+            };
+            const start = stamp(key, ev.start);
+            let end;
+            if (ev.end) end = stamp(key, ev.end);
+            else { const [h, mi] = ev.start.split(':').map(Number); end = stamp(key, String(Math.min(h + 2, 24)).padStart(2, '0') + ':' + String(mi).padStart(2, '0')); }
+            const clean = t => String(t || '').replace(/<[^>]+>/g, '').replace(/[\\,;]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
+            const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Toronto Revolver Club//Website//EN', 'BEGIN:VEVENT',
+                'UID:' + key + '-' + (ev.start || '') + '-' + encodeURIComponent(ev.short || ev.title) + '@torontorevolverclub.com',
+                'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+                'DTSTART;TZID=America/Toronto:' + start, 'DTEND;TZID=America/Toronto:' + end,
+                'SUMMARY:' + clean('TRC: ' + ev.title), 'DESCRIPTION:' + clean(ev.desc), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+            a.download = 'TRC ' + (ev.short || 'event').replace(/[^A-Za-z0-9 .-]/g, '') + ' ' + key + '.ics';
+            document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        }
+        function calOpenEvent(i) {
+            const item = calPop[i]; if (!item) return;
+            const ev = item.ev, c = CAL_CATEGORIES[ev.cat] || {};
+            let dlg = document.getElementById('calEvDlg');
+            if (!dlg) {
+                document.head.insertAdjacentHTML('beforeend', '<style>' +
+                    '#calEvDlg{margin:auto;border:0;padding:0;border-radius:.9rem;width:calc(100% - 1.5rem);max-width:28rem;max-height:calc(100dvh - 1.5rem);box-shadow:0 24px 48px -12px rgba(0,20,137,.5)}' +
+                    '#calEvDlg::backdrop{background:rgba(6,18,94,.55)}' +
+                    '#calEvDlg .eh{background:#001489;color:#fff;padding:1rem 1.1rem .9rem;border-bottom:3px solid #D4AF37;position:relative}' +
+                    '#calEvDlg .eb{display:inline-block;background:#FEF9E7;color:#92400E;border:1px solid rgba(212,175,55,.5);border-radius:.25rem;padding:.1rem .5rem;font:700 10px "JetBrains Mono",monospace;letter-spacing:.06em}' +
+                    '#calEvDlg h3{margin:.55rem 2rem 0 0;font:700 1.35rem/1.15 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em}' +
+                    '#calEvDlg .ex{position:absolute;top:.55rem;right:.7rem;background:none;border:0;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}' +
+                    '#calEvDlg .ebody{padding:1rem 1.1rem 1.1rem}' +
+                    '#calEvDlg .er{display:flex;gap:.6rem;align-items:flex-start;color:#0F172A;font-size:.95rem;margin-bottom:.45rem}' +
+                    '#calEvDlg .er i{width:1rem;color:#B45309;margin-top:.2rem;text-align:center}' +
+                    '#calEvDlg .ed{margin:.75rem 0 0;color:#475569;font-size:.9rem;line-height:1.55;border-top:1px solid #E2E8F0;padding-top:.75rem}' +
+                    '#calEvDlg .ea{display:grid;gap:.5rem;margin-top:1rem}' +
+                    '#calEvDlg .ea button{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem;border-radius:.5rem;font:700 .9rem/1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1.5px solid #001489;background:#fff;color:#001489}' +
+                    '#calEvDlg .ea .g{background:#D4AF37;border-color:#D4AF37;color:#06125E}' +
+                    '.cal-ev{cursor:pointer}.cal-ev-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+                    '.cal-ev-more{display:block;margin-top:.4rem;font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#B45309}' +
+                    '</style>');
+                document.body.insertAdjacentHTML('beforeend', '<dialog id="calEvDlg" aria-labelledby="calEvT"></dialog>');
+                dlg = document.getElementById('calEvDlg');
+                dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+            }
+            const when = item.date ? calLongDate(item.date) : (ev.weekday != null ? 'Every ' + WEEKDAYS[ev.weekday] : 'Date to be announced');
+            const time = calTimeLabel(ev);
+            const canAdd = item.date && ev.start;
+            const ask = ev.cat !== 'rental' && ev.cat !== 'closed';
+            dlg.innerHTML =
+                '<div class="eh"><span class="eb">' + calEsc(ev.badge || (c.label || '')) + '</span><h3 id="calEvT">' + calEsc(ev.title) + '</h3>' +
+                '<button type="button" class="ex" aria-label="Close" onclick="this.closest(\'dialog\').close()">&times;</button></div>' +
+                '<div class="ebody">' +
+                '<div class="er"><i class="fa-regular fa-calendar"></i><span>' + calEsc(when) + '</span></div>' +
+                (time && time !== 'DATE TBA' ? '<div class="er"><i class="fa-regular fa-clock"></i><span>' + calEsc(time) + '</span></div>' : '') +
+                (c.label ? '<div class="er"><i class="fa-solid fa-tag"></i><span>' + calEsc(c.label) + '</span></div>' : '') +
+                (ev.desc ? '<p class="ed">' + ev.desc + '</p>' : '') +
+                ((canAdd || ask) ? '<div class="ea">' +
+                    (canAdd ? '<button type="button" class="g" onclick="calIcs(calPop[' + i + '])"><i class="fa-solid fa-calendar-plus"></i>Add to my calendar</button>' : '') +
+                    (ask ? '<button type="button" onclick="document.getElementById(\'calEvDlg\').close(); closeModal(\'calendarModal\'); var s = document.querySelector(\'#contactModal select\'); if (s) s.selectedIndex = [...s.options].findIndex(o => /Match Director/.test(o.text)); openModal(\'contactModal\');"><i class="fa-solid fa-envelope"></i>Ask the Match Director</button>' : '') +
+                    '</div>' : '') +
+                '</div>';
+            if (!dlg.open) dlg.showModal();
+        }
+
+        function calEventCard(ev, timeLabel, dateKey) {
             const c = CAL_CATEGORIES[ev.cat];
+            const idx = calPop.push({ ev: ev, date: dateKey || ev.date || null }) - 1;
             return `
-                <div class="p-4 rounded-lg bg-[#F8FAFC] border border-royal/15 border-l-4 ${c.border} hover:border-gold transition">
+                <button type="button" onclick="calOpenEvent(${idx})" aria-label="Details: ${ev.title.replace(/"/g, '&quot;')}" class="cal-ev block w-full text-left p-4 rounded-lg bg-[#F8FAFC] border border-royal/15 border-l-4 ${c.border} hover:border-gold transition">
                     <div class="flex flex-wrap items-center gap-2 mb-1.5">
                         <span class="font-mono text-xs font-bold text-royal">${timeLabel || calTimeLabel(ev)}</span>
                         <span class="px-2.5 py-0.5 rounded bg-gold-pale border border-gold/40 font-mono text-[10px] font-bold text-amber-800">${ev.badge}</span>
                     </div>
                     <h4 class="font-display text-lg font-bold text-slateink uppercase tracking-wide">${ev.title}</h4>
-                    ${ev.desc ? '<p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">' + ev.desc + '</p>' : ''}
-                </div>`;
+                    ${ev.desc ? '<p class="cal-ev-desc text-xs sm:text-sm text-muted mt-1 leading-relaxed">' + ev.desc + '</p>' : ''}
+                    <span class="cal-ev-more">Details &rsaquo;</span>
+                </button>`;
         }
 
         function calRenderToolbar() {
@@ -239,7 +318,7 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
                 const isToday = key === todayKey;
                 const isSel = key === calState.selected;
                 const pills = list.slice(0, 3).map(ev =>
-                    `<span class="block truncate rounded px-1.5 py-0.5 text-[10px] font-mono font-bold ${CAL_CATEGORIES[ev.cat].pill}" title="${calFmtTime(ev.start)} ${ev.title}">${ev.short}</span>`).join('');
+                    `<span role="button" tabindex="-1" onclick="event.stopPropagation(); calSelect('${key}'); calOpenEvent(${calPop.push({ ev: ev, date: key }) - 1})" class="block truncate rounded px-1.5 py-0.5 text-[10px] font-mono font-bold cursor-pointer hover:ring-2 hover:ring-gold ${CAL_CATEGORIES[ev.cat].pill}" title="${calFmtTime(ev.start)} ${ev.title}">${ev.short}</span>`).join('');
                 const dots = list.map(ev => `<span class="w-1.5 h-1.5 rounded-full ${CAL_CATEGORIES[ev.cat].dot}"></span>`).join('');
                 html += `
                     <button onclick="calSelect('${key}')" aria-label="${WEEKDAYS[d.getDay()]} ${MONTHS[month]} ${day}, ${list.length} event${list.length === 1 ? '' : 's'}"
@@ -271,7 +350,7 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
             const list = calEventsOn(date);
             document.getElementById('calDayLabel').textContent = WEEKDAYS[date.getDay()] + ', ' + MONTHS[date.getMonth()] + ' ' + d;
             document.getElementById('calDayEvents').innerHTML = list.length
-                ? list.map(ev => calEventCard(ev)).join('')
+                ? list.map(ev => calEventCard(ev, null, calState.selected)).join('')
                 : '<div class="p-4 rounded-lg bg-[#F8FAFC] border border-dashed border-royal/20 font-mono text-xs text-muted">No scheduled events. Members may use the range during regular hours (see the <a href="range.html#hours" onclick="closeModal(\'calendarModal\')" class="text-royal underline">range hours</a>).</div>';
         }
 
