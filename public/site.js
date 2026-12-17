@@ -220,12 +220,9 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
             a.download = 'TRC ' + (ev.short || 'event').replace(/[^A-Za-z0-9 .-]/g, '') + ' ' + key + '.ics';
             document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
         }
-        function calOpenEvent(i) {
-            const item = calPop[i]; if (!item) return;
-            const ev = item.ev, c = CAL_CATEGORIES[ev.cat] || {};
-            let dlg = document.getElementById('calEvDlg');
-            if (!dlg) {
-                document.head.insertAdjacentHTML('beforeend', '<style>' +
+        function calEvStyle() {
+            if (document.getElementById('calEvStyle')) return;
+                document.head.insertAdjacentHTML('beforeend', '<style id="calEvStyle">' +
                     '#calEvDlg{margin:auto;border:0;padding:0;border-radius:.9rem;width:calc(100% - 1.5rem);max-width:28rem;max-height:calc(100dvh - 1.5rem);box-shadow:0 24px 48px -12px rgba(0,20,137,.5)}' +
                     '#calEvDlg::backdrop{background:rgba(6,18,94,.55)}' +
                     '#calEvDlg .eh{background:#001489;color:#fff;padding:1rem 1.1rem .9rem;border-bottom:3px solid #D4AF37;position:relative}' +
@@ -242,13 +239,21 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
                     '.cal-ev{cursor:pointer}.cal-ev-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
                     '.cal-ev-more{display:block;margin-top:.4rem;font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#B45309}' +
                     '</style>');
+        }
+        calEvStyle();
+        function calOpenEvent(i) {
+            const item = calPop[i]; if (!item) return;
+            const ev = item.ev, c = CAL_CATEGORIES[ev.cat] || {};
+            let dlg = document.getElementById('calEvDlg');
+            if (!dlg) {
+                calEvStyle();
                 document.body.insertAdjacentHTML('beforeend', '<dialog id="calEvDlg" aria-labelledby="calEvT"></dialog>');
                 dlg = document.getElementById('calEvDlg');
                 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
             }
             const when = item.date ? calLongDate(item.date) : (ev.weekday != null ? 'Every ' + WEEKDAYS[ev.weekday] : 'Date to be announced');
             const time = calTimeLabel(ev);
-            const canAdd = item.date && ev.start;
+            const canAdd = item.date && ev.start && ev.cat !== 'rental' && ev.cat !== 'closed';
             const ask = ev.cat !== 'rental' && ev.cat !== 'closed';
             dlg.innerHTML =
                 '<div class="eh"><span class="eb">' + calEsc(ev.badge || (c.label || '')) + '</span><h3 id="calEvT">' + calEsc(ev.title) + '</h3>' +
