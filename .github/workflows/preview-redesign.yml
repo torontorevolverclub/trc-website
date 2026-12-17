@@ -18,5 +18,5 @@ jobs:
           service_account: github-deploy@trc-website-106a9.iam.gserviceaccount.com
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npx -y firebase-tools@latest hosting:channel:deploy redesign --expires 30d --project trc-website-106a9 --non-interactive
