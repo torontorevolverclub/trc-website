@@ -552,7 +552,7 @@ html{scrollbar-gutter:stable}
  body.home .hero .in{display:block!important;padding:1.6rem 1.4rem 1.9rem!important}
  body.home .hero .hd,body.home .hero-crest,body.home .exp .cards{display:none!important}
  body.home .hm{display:block;text-align:center}
- .hm img{display:block;margin:0 auto;width:12.9rem;height:12.9rem;border-radius:50%;box-shadow:0 0 0 3px #D4AF37,0 16px 30px -10px rgba(0,20,137,.4)}
+ .hm img{display:block;margin:0 auto;width:14.2rem;height:14.2rem;border-radius:50%;box-shadow:0 0 0 3px #D4AF37,0 16px 30px -10px rgba(0,20,137,.4)}
  body.home .hero .hm-t{font:700 min(7.9vw,2.4rem)/1.02 var(--display);color:var(--royal);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;margin:1.2rem -.4rem .55rem}
  body.home .hero .hm-tag{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#B45309;margin:0 0 1.5rem}
  .hm a{display:block;padding:.9rem;border-radius:.5rem;font:700 1rem/1 var(--display);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;margin-top:.6rem}
