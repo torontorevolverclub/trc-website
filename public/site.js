@@ -236,13 +236,45 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
                     '#calEvDlg .ea{display:grid;gap:.5rem;margin-top:1rem}' +
                     '#calEvDlg .ea button{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem;border-radius:.5rem;font:700 .9rem/1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.05em;cursor:pointer;border:1.5px solid #001489;background:#fff;color:#001489}' +
                     '#calEvDlg .ea .g{background:#D4AF37;border-color:#D4AF37;color:#06125E}' +
+                    '#calEvDlg .eback{background:none;border:0;padding:0;margin:0 0 .7rem;color:#B45309;font:700 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}' +
+                    '#calEvDlg .edrow{display:block;width:100%;text-align:left;background:#F8FAFC;border:1px solid rgba(0,20,137,.15);border-left:4px solid #001489;border-radius:.5rem;padding:.7rem .8rem;margin-bottom:.55rem;cursor:pointer}' +
+                    '#calEvDlg .edt{display:block;font:700 12px "JetBrains Mono",monospace;color:#001489}' +
+                    '#calEvDlg .edn{display:block;font:700 1.05rem/1.2 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#0F172A;margin:.2rem 0 .35rem}' +
+                    '#calEvDlg .edc{display:flex;justify-content:space-between;align-items:center}' +
+                    '#calEvDlg .edm{font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#B45309}' +
                     '.cal-ev{cursor:pointer}.cal-ev-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
                     '.cal-ev-more{display:block;margin-top:.4rem;font:700 10px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#B45309}' +
                     '</style>');
         }
         calEvStyle();
-        function calOpenEvent(i) {
-            const item = calPop[i]; if (!item) return;
+
+        function calPhoneDay(key) {
+            if (!window.matchMedia('(max-width: 639px)').matches) return;
+            const [y, m, d] = key.split('-').map(Number);
+            const list = calEventsOn(new Date(y, m - 1, d));
+            if (list.length === 1) calOpenEvent(calPop.push({ ev: list[0], date: key }) - 1);
+            else if (list.length > 1) calOpenDay(key);
+        }
+        function calOpenDay(key) {
+            const [y, m, d] = key.split('-').map(Number);
+            const list = calEventsOn(new Date(y, m - 1, d));
+            calOpenEvent(-1);
+            const dlg = document.getElementById('calEvDlg');
+            dlg.innerHTML =
+                '<div class="eh"><span class="eb">' + list.length + ' EVENTS</span><h3 id="calEvT">' + calEsc(calLongDate(key)) + '</h3>' +
+                '<button type="button" class="ex" aria-label="Close" onclick="this.closest(\'dialog\').close()">&times;</button></div>' +
+                '<div class="ebody">' + list.map(ev => {
+                    const i = calPop.push({ ev: ev, date: key }) - 1, c = CAL_CATEGORIES[ev.cat] || {};
+                    return '<button type="button" class="edrow" onclick="calOpenEvent(' + i + ', \'' + key + '\')">' +
+                        '<span class="edt">' + calEsc(calTimeLabel(ev) || 'All day') + '</span>' +
+                        '<span class="edn">' + calEsc(ev.title) + '</span>' +
+                        '<span class="edc"><span class="eb">' + calEsc(ev.badge || c.label || '') + '</span><span class="edm">Details &rsaquo;</span></span></button>';
+                }).join('') + '</div>';
+            if (!dlg.open) dlg.showModal();
+        }
+        function calOpenEvent(i, backKey) {
+            const item = calPop[i];
+            if (!item) { if (!document.getElementById('calEvDlg')) { calEvStyle(); document.body.insertAdjacentHTML('beforeend', '<dialog id="calEvDlg" aria-labelledby="calEvT"></dialog>'); const d0 = document.getElementById('calEvDlg'); d0.addEventListener('click', e => { if (e.target === d0) d0.close(); }); } return; }
             const ev = item.ev, c = CAL_CATEGORIES[ev.cat] || {};
             let dlg = document.getElementById('calEvDlg');
             if (!dlg) {
@@ -259,6 +291,7 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
                 '<div class="eh"><span class="eb">' + calEsc(ev.badge || (c.label || '')) + '</span><h3 id="calEvT">' + calEsc(ev.title) + '</h3>' +
                 '<button type="button" class="ex" aria-label="Close" onclick="this.closest(\'dialog\').close()">&times;</button></div>' +
                 '<div class="ebody">' +
+                (backKey ? '<button type="button" class="eback" onclick="calOpenDay(\'' + backKey + '\')">&lsaquo; All events this day</button>' : '') +
                 '<div class="er"><i class="fa-regular fa-calendar"></i><span>' + calEsc(when) + '</span></div>' +
                 (time && time !== 'DATE TBA' ? '<div class="er"><i class="fa-regular fa-clock"></i><span>' + calEsc(time) + '</span></div>' : '') +
                 (c.label ? '<div class="er"><i class="fa-solid fa-tag"></i><span>' + calEsc(c.label) + '</span></div>' : '') +
@@ -326,7 +359,7 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
                     `<span role="button" tabindex="-1" onclick="event.stopPropagation(); calSelect('${key}'); calOpenEvent(${calPop.push({ ev: ev, date: key }) - 1})" class="block truncate rounded px-1.5 py-0.5 text-[10px] font-mono font-bold cursor-pointer hover:ring-2 hover:ring-gold ${CAL_CATEGORIES[ev.cat].pill}" title="${calFmtTime(ev.start)} ${ev.title}">${ev.short}</span>`).join('');
                 const dots = list.map(ev => `<span class="w-1.5 h-1.5 rounded-full ${CAL_CATEGORIES[ev.cat].dot}"></span>`).join('');
                 html += `
-                    <button onclick="calSelect('${key}')" aria-label="${WEEKDAYS[d.getDay()]} ${MONTHS[month]} ${day}, ${list.length} event${list.length === 1 ? '' : 's'}"
+                    <button onclick="calSelect('${key}'); calPhoneDay('${key}')" aria-label="${WEEKDAYS[d.getDay()]} ${MONTHS[month]} ${day}, ${list.length} event${list.length === 1 ? '' : 's'}"
                         class="text-left rounded-lg border min-h-[56px] sm:min-h-[96px] p-1.5 sm:p-2 flex flex-col transition
                         ${isSel ? 'border-royal bg-royal-tint ring-2 ring-royal/30' : 'border-slate-200 bg-white hover:border-gold hover:bg-gold-pale/40'}">
                         <span class="font-mono text-xs font-bold mb-1 w-6 h-6 flex items-center justify-center rounded-full
