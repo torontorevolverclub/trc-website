@@ -144,7 +144,7 @@ document.body.insertAdjacentHTML('beforeend', "<div id=\"toast\" class=\"fixed b
             { cat: 'trc', date: '2026-12-05', start: '08:00', short: 'LSBA Air Pistol', badge: 'MATCH', title: 'LSBA Air Pistol Match', desc: 'Lakeshore Small Bore Association air pistol match, hosted by TRC (60 shots standing).' },
             // --- To be announced ---
             { cat: 'mpl', date: null, start: null, short: 'MPL Div. 6', badge: 'DIVISION 6 · 2025–26', title: 'Metro Pistol League Division 6 Matches',
-              desc: 'No Division 6 matches are posted for November. Note: the maximum dummy score allowed for .22 or CF is 250.' },
+              desc: 'Metro Pistol League Division 6 match. Note: the maximum dummy score allowed for .22 or CF is 250.' },
             { cat: 'turkey', date: null, start: null, short: 'Turkey Shoot', badge: 'SIGNATURE EVENT', title: 'TRC Annual Turkey Shoot',
               desc: 'A long-standing TRC tradition: members shoot at colourful paper novelty targets and compete for prizes. The name dates back to when the winners took home a turkey. Annual dues may also be paid in person (cash or cheque).' }
         ];
