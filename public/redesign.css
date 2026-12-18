@@ -573,3 +573,21 @@ html{scrollbar-gutter:stable}
 @media (max-width:640px){
   #calendarModal > div > div:last-child { justify-content: space-between !important; }
 }
+
+/* Phones turned sideways: short screen. Calendar fills the screen; the bar with × stays at the top; everything else scrolls together */
+@media (max-height: 500px) and (orientation: landscape) {
+  #calendarModal { padding: 0 !important; align-items: stretch !important; }
+  #calendarModal > div { max-width: none !important; height: 100vh; max-height: 100vh !important; border-radius: 0 !important; border-width: 0 !important; overflow-y: auto !important; display: block !important; }
+  @supports (height: 100dvh) { #calendarModal > div { height: 100dvh; max-height: 100dvh !important; } }
+  #calendarModal > div > div:first-child { position: sticky; top: 0; z-index: 5; padding: .5rem 1rem !important; }
+  #calendarModal > div > div:first-child > div:first-child > span { display: none !important; }
+  #calendarModal > div > div:first-child h3 { font-size: 1.15rem !important; }
+  #calendarModal > div > .overflow-y-auto { overflow: visible !important; }
+  #calendarModal > div > div:nth-child(3) { flex-wrap: nowrap !important; padding: .4rem 1rem !important; }
+  #calendarModal #calFilterSel { display: block !important; max-width: 16rem; }
+  #calendarModal #calFilters { display: none !important; }
+  #calendarModal #calMonthView, #calendarModal #calListView { padding: .6rem 1rem !important; }
+  #calendarModal #calMonthView > div:first-child { margin-bottom: .4rem !important; }
+  #calGrid > * { min-height: 64px !important; }
+  #calendarModal > div > div:last-child { padding: .4rem 1rem !important; }
+}
