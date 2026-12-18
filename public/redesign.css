@@ -543,3 +543,24 @@ html{scrollbar-gutter:stable}
 /* Small phones: keep the one-line club name clear of the menu button */
 @media (max-width:389px){.brand img{width:2.6rem;height:2.6rem}.wm{font-size:.95rem!important}}
 @media (max-width:340px){.wm{font-size:.8rem!important}}
+
+/* ===== Home page on phones: simple welcome (revised Idea B, 2026-12-17) ===== */
+.hm,.hm-tiles{display:none}
+@media (max-width:640px){
+ body.home .wm{visibility:hidden}
+ body.home .hero{background:#FFFDF8!important;border-bottom:4px solid #D4AF37}
+ body.home .hero .in{display:block!important;padding:1.6rem 1.4rem 1.9rem!important}
+ body.home .hero .hd,body.home .hero-crest,body.home .exp .cards{display:none!important}
+ body.home .hm{display:block;text-align:center}
+ .hm img{display:block;margin:0 auto;width:11.5rem;height:11.5rem;border-radius:50%;box-shadow:0 0 0 3px #D4AF37,0 16px 30px -10px rgba(0,20,137,.4)}
+ body.home .hero .hm-t{font:700 min(7.9vw,2.4rem)/1.02 var(--display);color:var(--royal);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;margin:1.2rem -.4rem .55rem}
+ body.home .hero .hm-tag{font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#B45309;margin:0 0 1.5rem}
+ .hm a{display:block;padding:.9rem;border-radius:.5rem;font:700 1rem/1 var(--display);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;margin-top:.6rem}
+ .hm-g{background:#D4AF37;color:#06125E}.hm-w{border:1.5px solid var(--royal);color:var(--royal);background:#fff}
+ body.home .exp{padding:1.2rem 0 1.5rem!important;background:#fff!important}
+ body.home .exp .in{padding:0 1rem!important}
+ .hm-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+ .hm-tiles a{display:block;text-align:center;padding:.9rem .3rem;border:1px solid #E2E8F0;border-top:3px solid var(--royal);border-radius:.6rem;text-decoration:none}
+ .hm-tiles b{display:block;font:700 .95rem var(--display);text-transform:uppercase;color:#0F172A;letter-spacing:.03em}
+ .hm-tiles span{display:block;margin-top:.25rem;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#B45309}
+}
